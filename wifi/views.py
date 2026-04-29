@@ -1,9 +1,8 @@
-from django.shortcuts import render,redirect
-from .model import WifUser, WifiAccessLog
-from .forms import WifiUserForm
+from django.shortcuts import render, redirect
+from .models import WifiUser, WifiAccessLog
 
 def register_page(request):
-    # รับค่า lineUserId จากทั้ง GET และ POST
+    # รับค่า lineUserId
     line_user_id = request.GET.get("lineUserId") or request.POST.get("line_user_id")
 
     if request.method == "POST":
@@ -16,17 +15,14 @@ def register_page(request):
                 "error": "กรุณากรอกข้อมูลให้ครบ"
             })
 
-        # บันทึกข้อมูลเข้า Database (WifiUser คือ Model ที่เราสร้างไว้)
-        from .models import WifiUser
+        # บันทึกข้อมูล (เช็ควงเล็บให้ครบเหมือนด้านล่างนี้)
         user, created = WifiUser.objects.get_or_create(
             line_user_id=line_user_id,
-            defaults={
-                "first_name": first_name,
-                "phone": phone,
-            }
+            defaults={"first_name": first_name, "phone": phone}
         )
         return redirect("welcome_page")
 
-    return render(request, "wifi/register.html", {
-        "line_user_id": line_user_id
-    })
+    return render(request, "wifi/register.html", {"line_user_id": line_user_id})
+
+def welcome_page(request):
+    return render(request, "wifi/welcome.html")
