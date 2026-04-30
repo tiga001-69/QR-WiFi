@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-a*e+&o-ohq2s7&dfkf+i2##d7w67t&kdjtqdnuydrsf5d-g5z)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*', '.ngrok-free.app']
+ALLOWED_HOSTS = ['cardiac-shown-smuggler.ngrok-free.dev', '127.0.0.1', 'localhost']
 
 
 # Application definition
